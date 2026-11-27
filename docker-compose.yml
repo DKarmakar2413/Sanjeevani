@@ -1,0 +1,31 @@
+# Local MongoDB for development:   docker compose up -d
+# MongoDB plus the API in Docker:   docker compose --profile full up --build
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      # Bound to localhost only, so the unauthenticated dev database is not exposed on the network.
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    profiles: ['full']
+    build: .
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/sanjeevani
+    ports:
+      - '127.0.0.1:4000:4000'
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
