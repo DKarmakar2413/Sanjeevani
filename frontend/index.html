@@ -254,6 +254,15 @@ requestAnimationFrame(turn)})();
 #fab::before,#fab::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #f2b63d;animation:ring 2.4s ease-out infinite}
 #fab::after{animation-delay:1.2s}
 @keyframes ring{to{transform:scale(1.65);opacity:0}}@keyframes bob{50%{transform:translateY(-7px)}}
+/* "Chat here" label: a ribbon across the foot of the icon, or a speech bubble beside it where there is room */
+#fab .tag{position:absolute;z-index:1;left:50%;bottom:-13px;transform:translateX(-50%);padding:0 9px;border:1.5px solid #8a461d;border-radius:20px;background:linear-gradient(#fff6dc,#ecd39c);color:#6b3010;font:700 .82rem/1.5 'Kalam',cursive;white-space:nowrap;box-shadow:0 3px 10px #0009;transition:background .25s,color .25s}
+#fab:hover .tag,#fab:focus-visible .tag{background:linear-gradient(#8a461d,#5a2a0e);color:#ffe9b0}
+@media(min-width:1250px) and (min-height:500px){
+#fab .tag{left:auto;right:calc(100% + 18px);bottom:auto;top:50%;transform:translateY(-50%);padding:4px 18px 2px;border:2px solid #f2b63d;border-radius:18px 18px 4px 18px;font-size:1.25rem;box-shadow:0 8px 24px #000a,0 0 22px #f2b63d66;animation:nudge 2.6s ease-in-out infinite}
+#fab .tag::after{content:"";position:absolute;right:-8px;top:50%;width:12px;height:12px;background:#f5e4bc;border:solid #f2b63d;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg);transition:background .25s}
+#fab:hover .tag::after,#fab:focus-visible .tag::after{background:#723810}
+}
+@keyframes nudge{50%{translate:6px 0}}
 #veil{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#000a;perspective:1800px;transition:opacity .45s}
 #veil.shut{opacity:0}#fab[hidden],#veil[hidden]{display:none}
 #tome{position:relative;width:min(865px,94vw);height:min(540px,90vh);height:min(540px,90svh);display:grid;grid-template-columns:1fr 1fr;padding:10px;border-radius:14px;background:linear-gradient(135deg,#6b3517,#3a1a0a);box-shadow:0 30px 80px #000c,0 0 60px #f2b63d44;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.9,.25,1.15)}
@@ -278,6 +287,8 @@ requestAnimationFrame(turn)})();
 #desk{display:flex;gap:8px;align-items:flex-end;border-top:2px solid #8a5a2a;padding-top:6px}
 #line{position:relative;flex:1;min-width:0;max-height:92px;overflow-y:auto;min-height:62px;padding:28px 44px 2px 2px;line-height:30px;color:#14398a;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;border-bottom:1px dashed #8a5a2a}
 #line:focus-within{border-bottom:2px solid #14398a}
+/* hide the chat scrollbars; both boxes still scroll */
+#line,#log{scrollbar-width:none}#line::-webkit-scrollbar,#log::-webkit-scrollbar{display:none}
 #q{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
 #line .hint{color:#8a6a48}
 #desk button,#x{font:700 1rem 'Kalam',cursive;background:#7a3d10;color:#fbf0d4;border:0}
@@ -295,7 +306,7 @@ nav a{position:relative;transition:color .25s}nav a:hover{transform:translateY(-
 .note{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 34px #f2b63d55}}
 @media(prefers-reduced-motion:reduce){#veil,#tome{transition:none!important}}
 </style>
-<button id="fab" aria-label="Open the Charak book chatbot" aria-haspopup="dialog"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 9Q12 5 20 11Q28 5 37 9V32Q28 28 20 34Q12 28 3 32Z" fill="#fbf0d4" stroke="#4a2208" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 11V34M8 15q4-1 8 1M8 21q4-1 8 1M24 16q4-2 8-1M24 22q4-2 8-1" stroke="#4a2208" stroke-width="1.6" fill="none"/></svg></button>
+<button id="fab" aria-label="Chat here: open the Charak book chatbot" aria-haspopup="dialog"><span class="tag">Chat here</span><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 9Q12 5 20 11Q28 5 37 9V32Q28 28 20 34Q12 28 3 32Z" fill="#fbf0d4" stroke="#4a2208" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 11V34M8 15q4-1 8 1M8 21q4-1 8 1M24 16q4-2 8-1M24 22q4-2 8-1" stroke="#4a2208" stroke-width="1.6" fill="none"/></svg></button>
 <div id="veil" class="shut" role="dialog" aria-modal="true" aria-label="Charak book chatbot" hidden>
 <div id="tome"><button id="x" aria-label="Close the book">✕</button>
 <div class="pg l"><h4>चरक ग्रंथ</h4><p><b>Charak Book Guide</b></p><p>Ask about the topics on this website. Choose a question or write your own.</p><div class="ask"></div><p style="font-size:.85rem">This guide gives set answers. It is not a doctor, and not the real Charaka.</p></div>
