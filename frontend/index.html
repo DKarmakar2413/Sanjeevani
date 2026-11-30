@@ -1,0 +1,356 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
+<title>Charak Tvacha Veda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600&display=swap">
+<style>
+/* Layout: full-width motion hero, then sage, skin layers, 18 types, care, herbs, safety. Single dark look. */
+:root{color-scheme:dark;--bg:#06110e;--panel:#0d211b;--fg:#e9f3ea;--mute:#9db8aa;--gold:#f2b63d;--leaf:#4fd38a;--line:#24473a;
+--d:'Yatra One',Georgia,serif;--b:'Hind',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 var(--b)}
+.w{max-width:1000px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--gold)}h3{font-size:1.3rem}
+p{margin:0 0 1em;max-width:65ch}a{color:var(--leaf)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:9;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .w{display:flex;gap:20px;overflow-x:auto;padding-block:10px;white-space:nowrap}
+nav a{color:var(--fg);text-decoration:none}nav a:hover{color:var(--gold)}
+header{position:relative;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 45%,#143a2c,var(--bg) 70%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+header .w{position:relative;padding-block:90px}
+header h1{font-size:clamp(2.4rem,9vw,5rem);background:linear-gradient(90deg,var(--gold),#fff3c4,var(--leaf),var(--gold));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+header p{margin-inline:auto}
+@keyframes shine{to{background-position:300% 0}}
+.btn{display:inline-block;margin:6px;padding:10px 24px;border:1px solid var(--gold);border-radius:40px;text-decoration:none;color:var(--gold);transition:.25s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--bg)}
+section{padding-block:64px;scroll-margin-top:50px}
+.two{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center}
+.two>*{min-width:0}
+.sage{width:100%;max-width:320px;margin:auto;display:block}
+.spin{transform-origin:150px 140px;animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.line{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.line li{border-top:3px solid var(--leaf);padding-top:8px}.line b{display:block;font-family:var(--d);font-weight:400;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+button{font:500 1rem var(--b);background:none;color:var(--fg);border:1px solid var(--line);border-radius:30px;padding:7px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
+button:focus-visible{outline:2px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card p{margin:0}.card small{color:var(--leaf);font-weight:600}
+.layer{display:block;width:100%;text-align:left;border-radius:8px;margin-bottom:5px}
+.note{border:1px solid var(--gold);border-radius:14px;padding:22px}
+@supports(animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:.35;transform:translateY(40px)}to{opacity:1;transform:none}}
+footer{border-top:1px solid var(--line);padding-block:30px;color:var(--mute);font-size:.9rem}
+@media(max-width:720px){.two{grid-template-columns:1fr}.line{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* v2 motion */
+html,body{overflow-x:clip}header h3{letter-spacing:.2em}
+@media(max-width:500px){header h3{letter-spacing:.08em}}
+body{background:#020706}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,section,footer{position:relative;z-index:1}
+header{background:none;min-height:620px;display:grid;align-items:center}
+header h1{font-size:clamp(3.2rem,12vw,8rem);line-height:1.15;filter:drop-shadow(0 0 28px #f2b63d66)}
+header h3{letter-spacing:.35em;text-transform:uppercase;font:600 clamp(.85rem,2.5vw,1.15rem) var(--b);color:var(--leaf)}
+header .w>*{animation:in 1s cubic-bezier(.2,.8,.2,1) backwards}
+header .w>h3{animation-delay:.2s}header .w>p{animation-delay:.35s}header .w>.btn{animation-delay:.5s}
+header .w>h1{animation:in 1s backwards,shine 7s linear infinite}
+@keyframes in{from{opacity:0;transform:translateY(60px) scale(.92);filter:blur(14px)}}
+.tick{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--gold);background:#f2b63d;color:#06110e;white-space:nowrap}
+.tick div{display:inline-block;padding-block:10px;font:400 1.4rem var(--d);animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding-block:110px}
+h2{font-size:clamp(2.2rem,7vw,4rem);text-shadow:0 0 30px #f2b63d55}
+.card,.note,.line li{background:#0a1d17b8;backdrop-filter:blur(8px)}
+.line li{padding:12px;border-radius:0 0 10px 10px}
+.card{transform-style:preserve-3d;transition:transform .12s,box-shadow .25s,border-color .25s;background-image:radial-gradient(circle at var(--mx,50%) var(--my,-50%),#f2b63d2e,transparent 60%)}
+.card:hover{transform:none;box-shadow:0 18px 50px #4fd38a33}
+#cards .card{animation:pop .6s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.9)}}
+.medal{position:relative;width:min(100%,330px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center}
+.medal i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--gold),transparent 30%,var(--leaf),transparent 70%,var(--gold));animation:turn 7s linear infinite;box-shadow:0 0 70px #f2b63d44}
+.medal div{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(#173d2e,#04100c 72%);display:grid;place-content:center;text-align:center}
+.medal strong{font:400 5rem/1.3 var(--d);color:var(--gold);text-shadow:0 0 24px #f2b63d}
+@keyframes turn{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin-bottom:70px}
+.stats b{display:block;font:400 clamp(2rem,7vw,4rem)/1.2 var(--d);color:var(--leaf)}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:11}
+#scene{display:block;width:100%;border:2px solid var(--gold);border-radius:18px;box-shadow:0 0 50px #f2b63d33;margin-bottom:14px}
+.pestle{animation:pestle 10s infinite}.grind{animation:first 10s infinite}.apply{animation:second 10s infinite}
+.apply path,.tip{animation:rub 1.4s ease-in-out infinite}.paste{animation:paste 10s infinite}.c1{animation:c1 10s infinite}.c2{animation:c2 10s infinite}.cap span{display:block;color:var(--gold)}
+@keyframes pestle{0%,10%,20%,30%,40%{transform:translateX(-9px)}5%,15%,25%,35%,45%{transform:translateX(9px)}50%,100%{transform:none}}
+@keyframes first{0%,48%{opacity:1}52%,97%{opacity:0}100%{opacity:1}}
+@keyframes second{0%,48%{opacity:0}52%,97%{opacity:1}100%{opacity:0}}
+@keyframes rub{50%{transform:translate(12px,3px)}}
+@keyframes paste{0%,55%{opacity:0}80%,97%{opacity:1}100%{opacity:0}}
+@keyframes c1{0%,48%{opacity:1}52%,97%{opacity:.35}}
+@keyframes c2{0%,48%{opacity:.35}52%,97%{opacity:1}}
+#film{display:block;width:100%;aspect-ratio:16/9;background:#000;border:2px solid var(--gold);border-radius:18px;box-shadow:0 0 60px #f2b63d44;margin-bottom:14px}
+/* v5 scroll film: replaces boxed player */
+header#healing{display:block;height:520vh;min-height:0;overflow:visible;background:#000;z-index:2}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+#film{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000d)}
+.ov{position:absolute;z-index:1;left:0;right:0;bottom:11%;padding-inline:16px;text-align:center;opacity:0;transform:translateY(40px);transition:.6s;pointer-events:none}
+.ov.on{opacity:1;transform:none}.ov p{margin-inline:auto;font-size:1.2rem;text-shadow:0 2px 8px #000}
+.ov h1{font-size:clamp(2.6rem,8vw,6rem);margin:0;background:linear-gradient(90deg,#f2b63d,#fff3c4,#4fd38a,#f2b63d);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.ov h3{letter-spacing:.2em;text-transform:uppercase;font:600 1rem var(--b);color:#fff}
+.stage small{position:absolute;z-index:1;bottom:12px;left:16px;right:16px;text-align:center;opacity:.75}
+/* skin book scroll film */
+section#skin{height:520vh;padding:0;background:#020706;z-index:2}
+.sk{position:sticky;top:calc(env(safe-area-inset-top,0px) + 46px);height:calc(100vh - 46px);height:calc(100svh - 46px);display:flex;flex-direction:column}
+#book{position:relative;inset:auto;flex:1 1 0;height:0;min-height:0;width:100%}
+.skc{text-align:center;padding:10px 16px 14px;border-top:1px solid var(--gold);background:#0a1d17}
+.skc>*{display:block}.skc b{font:400 clamp(1.3rem,4vw,2rem) var(--d);color:var(--gold)}.skc small{color:var(--mute);font-size:.78rem}
+/* full-screen book */
+#book{position:absolute;inset:0;width:100%;height:100%;flex:none}
+.skc{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(94%,760px);padding:6px 12px 8px;border:1px solid var(--gold);border-radius:12px;background:#06110ed9;line-height:1.4}
+.skc b{font-size:1.25rem}
+</style>
+<canvas id="bg" aria-hidden="true"></canvas><div id="bar"></div>
+<nav><div class="w"><a href="#healing">Healing story</a><a href="#charak">Charak Muni</a><a href="#skin">Skin layers</a><a href="#types">18 Kushtha</a><a href="#care">Treatment</a><a href="#herbs">Herbs</a><a href="#safety">Safety</a></div></nav>
+<header id="healing"><div class="stage"><canvas id="film" role="img" aria-label="AI-generated scene: Sage Charaka prepares a leaf paste and heals a sleeping child. Scroll to move the scene."></canvas>
+<div class="ov on"><h1>त्वचा रोग और आयुर्वेद</h1><h3>Skin Diseases in Ayurveda</h3><p>Scroll down to begin ↓</p></div>
+<div class="ov"><h2>औषधि निर्माण</h2><p>Sage Charaka grinds healing leaves into a paste.</p></div>
+<div class="ov"><h2>स्नेह स्पर्श</h2><p>With a gentle touch, he cares for the sleeping child.</p></div>
+<div class="ov"><h2>आरोग्य</h2><p>The child wakes with a smile.</p></div>
+<small>AI-generated imagined scene. Do not put unknown leaf paste on skin.</small></div></header>
+<div class="tick" aria-hidden="true"><div><span>आयुर्वेद ✦ चरक संहिता ✦ त्वचा ✦ कुष्ठ चिकित्सा ✦ खदिर ✦ निम्ब ✦ हरिद्रा ✦ </span><span>आयुर्वेद ✦ चरक संहिता ✦ त्वचा ✦ कुष्ठ चिकित्सा ✦ खदिर ✦ निम्ब ✦ हरिद्रा ✦ </span><span>आयुर्वेद ✦ चरक संहिता ✦ त्वचा ✦ कुष्ठ चिकित्सा ✦ खदिर ✦ निम्ब ✦ हरिद्रा ✦ </span><span>आयुर्वेद ✦ चरक संहिता ✦ त्वचा ✦ कुष्ठ चिकित्सा ✦ खदिर ✦ निम्ब ✦ हरिद्रा ✦ </span></div></div>
+
+<section id="charak"><div class="w rise">
+<div class="stats"><div><b data-n="8">8</b>Sections</div><div><b data-n="120">120</b>Chapters</div><div><b data-n="18">18</b>Kushtha types</div><div><b data-n="6">6</b>Skin layers</div></div>
+<div class="two">
+<figure style="margin:0">
+<div class="medal"><i></i><div style="overflow:hidden"><img src="charak.jpg" alt="AI-generated portrait of Sage Charaka" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div></div><figcaption style="text-align:center;color:var(--mute);font-size:.85rem;margin-top:12px">AI-generated image. No true likeness of Charak is known.</figcaption>
+</figure>
+<div><h2>महर्षि चरक<br>Charak Muni</h2>
+<p>Charak is one of the most honoured names in Ayurveda. He revised the medical teaching that became known as the <b>Charaka Samhita</b>. His exact dates are not certain.</p>
+<p>The Samhita and the Sushruta Samhita are the two foundational Ayurvedic texts that survive. The Charaka Samhita has 8 sections and 120 chapters. It also sets out ethics for physicians and nurses.</p>
+<p>Skin disease is discussed in <b>Nidana Sthana, chapter 5</b> (causes and diagnosis) and <b>Chikitsa Sthana, chapter 7</b> (treatment).</p></div>
+</div>
+<ol class="line"><li><b>Atreya</b>Taught the knowledge</li><li><b>Agnivesha</b>Wrote it down</li><li><b>Charaka</b>Revised the text</li><li><b>Dridhabala</b>Restored missing parts</li></ol>
+</div></section>
+
+<section id="skin"><div class="sk"><canvas id="book" role="img" aria-label="AI-generated animation: pages of an old book show the six skin layers, from the sixth to the first."></canvas>
+<div class="skc"><b id="skt"></b><span id="skd"></span><small>Correct text is in this panel. Some labels inside the AI-generated video are wrong. Scroll to turn the pages.</small></div></div></section>
+
+<section id="types"><div class="w"><h2>18 types of Kushtha</h2>
+<p>There are 7 Maha Kushtha (major) and 11 Kshudra Kushtha (minor). According to Charaka, all three doshas are involved, in different strengths. The signs below are short summaries. They cannot be used to diagnose yourself.</p>
+<div class="chips" id="filter"><button data-f="all" aria-pressed="true">All 18</button><button data-f="Maha" aria-pressed="false">7 Maha</button><button data-f="Kshudra" aria-pressed="false">11 Kshudra</button></div>
+<div class="grid" id="cards"></div></div></section>
+
+<section id="care"><div class="w rise"><h2>Causes and treatment in the text</h2>
+<div class="grid">
+<div class="card"><h3>Causes (निदान)</h3><p>Incompatible food combinations, too much curd, fish, salt and sour food, sleeping in the day, holding back natural urges such as vomiting, and wrongly done Panchakarma. The text also names sinful acts, which reflects the beliefs of its time.</p></div>
+<div class="card"><h3>Vata dominant</h3><p>Medicated ghee is advised first.</p></div>
+<div class="card"><h3>Kapha dominant</h3><p>Vamana (therapeutic vomiting) is advised first.</p></div>
+<div class="card"><h3>Pitta dominant</h3><p>Virechana (purgation) and Raktamokshana (bloodletting) are advised first.</p></div>
+</div><p style="margin-top:16px">These are clinical procedures. Never try them at home.</p></div></section>
+
+<section id="herbs"><div class="w rise"><h2>Herbs linked with skin care</h2>
+<p>Charaka names <b>Khadira</b> as the foremost among substances used against Kushtha. This describes traditional use, and does not prove that a herb cures a disease.</p>
+<div class="grid">
+<div class="card"><h3>खदिर Khadira</h3><small>Acacia catechu</small><p>In Charaka's Kushthaghna (anti-Kushtha) group.</p></div>
+<div class="card"><h3>हरिद्रा Haridra</h3><small>Turmeric</small><p>In the Kushthaghna group.</p></div>
+<div class="card"><h3>आमलकी Amalaki</h3><small>Indian gooseberry</small><p>In the Kushthaghna group.</p></div>
+<div class="card"><h3>आरग्वध Aragvadha</h3><small>Cassia fistula</small><p>In the Kushthaghna group.</p></div>
+<div class="card"><h3>निम्ब Neem</h3><small>Azadirachta indica</small><p>Widely used in Ayurvedic skin care.</p></div>
+<div class="card"><h3>मञ्जिष्ठा Manjishtha</h3><small>Rubia cordifolia</small><p>Widely used in Ayurvedic skin care.</p></div>
+</div></div></section>
+
+<section id="safety"><div class="w"><div class="note"><h2>Please read: safety</h2>
+<p>This website is for education. It is not medical advice.</p>
+<p>See a skin doctor (dermatologist) for any rash that spreads, lasts more than two weeks, has pus or fever, or has a patch with no feeling. A numb patch can be a sign of leprosy, which is curable with modern medicine.</p>
+<p>Kushtha does not mean only leprosy. Take herbs or medicines only with advice from a qualified doctor, especially in pregnancy or for children. Some herbs can cause allergy or harm, and some unregulated products contain heavy metals or hidden steroids. Do not stop prescribed medicine on your own.</p></div></div></section>
+
+<footer><div class="w">Sources: <a href="https://www.carakasamhitaonline.com/index.php/Kushtha">Kushtha Chikitsa</a> · <a href="https://www.carakasamhitaonline.com/index.php/Kushtha_Nidana">Kushtha Nidana</a> · <a href="https://www.easyayurveda.com/charaka-kushta-chikitsa/">Easy Ayurveda summary</a> · <a href="https://Www.Wikipedia.org/wiki/Dridhabala">Wikipedia</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const T=[
+['Maha','Kapala','कपाल','Vata','Dark or reddish patches like broken clay pot; rough and thin.'],
+['Maha','Audumbara','औदुम्बर','Pitta','Burning, redness and itching; looks like a ripe fig (udumbara).'],
+['Maha','Mandala','मण्डल','Kapha','White or red, raised, round patches that join together.'],
+['Maha','Rishyajihva','ऋष्यजिह्व','Vata, Pitta','Rough, red edges and dark centre, like a deer’s tongue.'],
+['Maha','Pundarika','पुण्डरीक','Pitta, Kapha','Whitish raised patch with red edges, like a lotus petal.'],
+['Maha','Sidhma','सिध्म','Vata, Kapha','Thin white or coppery patches that shed fine powder, often on the chest.'],
+['Maha','Kakanaka','काकणक','All three','Colour like the gunja seed, with pain. Described as incurable.'],
+['Kshudra','Ekakushtha','एककुष्ठ','Vata, Kapha','Large area, no sweating, scales like a fish.'],
+['Kshudra','Charmakhya','चर्माख्य','Vata, Kapha','Thick skin like elephant hide.'],
+['Kshudra','Kitibha','किटिभ','Vata, Kapha','Blackish, hard and rough like scar tissue.'],
+['Kshudra','Vipadika','विपादिका','Vata, Kapha','Painful cracks on palms and soles.'],
+['Kshudra','Alasaka','अलसक','Vata, Kapha','Itchy, reddish nodules.'],
+['Kshudra','Dadru','दद्रु','Pitta, Kapha','Raised round patches with itching, redness and small eruptions.'],
+['Kshudra','Charmadala','चर्मदल','Pitta, Kapha','Red, itchy, painful blisters and cracking; tender to touch.'],
+['Kshudra','Pama','पामा','Pitta, Kapha','Small white, red or dark eruptions with strong itching.'],
+['Kshudra','Visphota','विस्फोट','Pitta, Kapha','White or reddish blisters with thin skin.'],
+['Kshudra','Shataru','शतारु','Pitta, Kapha','Many red or dark sores with burning and pain.'],
+['Kshudra','Vicharchika','विचर्चिका','Kapha','Dark, itchy eruptions with much discharge.']];
+function draw(f){$('cards').innerHTML=T.filter(t=>f==='all'||t[0]===f).map((t,i)=>`<article class="card" style="animation-delay:${i*40}ms"><small>${t[0]} · ${t[3]}</small><h3>${t[2]} ${t[1]}</h3><p>${t[4]}</p></article>`).join('')}
+draw('all');
+$('filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('filter').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)};
+const c=$('bg'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,mx=0,my=0,t=0;
+function size(){const r=Math.min(devicePixelRatio,2);W=c.offsetWidth;H=c.offsetHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
+const N=innerWidth<700?800:1700,TAU=Math.PI*2;
+const shapes=[
+i=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]},
+i=>{const u=i*2.39996,v=i/N*TAU;return[(1+.3*Math.cos(u))*Math.cos(v),.3*Math.sin(u),(1+.3*Math.cos(u))*Math.sin(v)]},
+i=>[(i%6-2.5)*.0+Math.cos(i*2.39996)*Math.sqrt((i%997)/997)*1.2,(i%6-2.5)*.38,Math.sin(i*2.39996)*Math.sqrt((i%997)/997)*1.2],
+i=>{const k=i/N,a=k*TAU*3+(i%2)*Math.PI;return i%9?[.6*Math.cos(a),k*2.6-1.3,.6*Math.sin(a)]:[.6*Math.cos(a)*(i%17/8-1),k*2.6-1.3,.6*Math.sin(a)*(i%17/8-1)]},
+i=>{const k=i/N,a=i*2.39996,r=Math.sin(k*Math.PI)*(.35+.9*Math.abs(Math.sin(a*2.5)));return[r*Math.cos(a),r*Math.sin(a),(k-.5)*.5]}];
+const S=shapes.map(f=>Array.from({length:N},(_,i)=>f(i)));
+const pts=S[0].map(p=>p.map(v=>v*3));
+const marks=[document.querySelector('header'),...['charak','skin','types','herbs'].map($)];
+(function f(){if(document.documentElement.dataset.book){requestAnimationFrame(f);return}let k=0;marks.forEach((m,i)=>{if(m.getBoundingClientRect().top<H*.55)k=i});
+t+=.004;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+const ca=Math.cos(t+mx),sa=Math.sin(t+mx),tl=.35+my*.6,cb=Math.cos(tl),sb=Math.sin(tl),R=Math.min(W,H)*.42;
+for(let i=0;i<N;i++){const p=pts[i],q=S[k][i];for(let j=0;j<3;j++)p[j]+=(q[j]-p[j])*(still?1:.045);
+const X=p[0]*ca-p[2]*sa,Z=p[0]*sa+p[2]*ca,Y=p[1]*cb-Z*sb,D=p[1]*sb+Z*cb,s=3.2/(3.2+D);
+x.globalAlpha=Math.max(.05,Math.min(1,(1.4-D)*.4))*(k?.55:1);x.fillStyle=i%3?'#4fd38a':'#f2b63d';
+x.beginPath();x.arc(W/2+X*R*s,H/2+Y*R*s,Math.max(.4,1.5*s),0,TAU);x.fill()}
+if(!still)requestAnimationFrame(f);})();
+if(still)addEventListener('scroll',()=>{});
+addEventListener('scroll',()=>{$('bar').style.transform=`scaleX(${scrollY/(document.body.scrollHeight-innerHeight)})`},{passive:true});
+document.addEventListener('pointermove',e=>{const d=e.target.closest('.card');if(!d||still||d.id==='linfo')return;const r=d.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;d.style.setProperty('--mx',a*100+'%');d.style.setProperty('--my',b*100+'%');d.style.transform=`perspective(600px) rotateY(${(a-.5)*14}deg) rotateX(${(.5-b)*14}deg)`});
+document.addEventListener('pointerout',e=>{const d=e.target.closest('.card');if(d&&!d.contains(e.relatedTarget))d.style.transform=''});
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||still)return;o.disconnect();document.querySelectorAll('[data-n]').forEach(el=>{let s;requestAnimationFrame(function g(n){s??=n;const k=Math.min(1,(n-s)/1400);el.textContent=Math.round(el.dataset.n*k);if(k<1)requestAnimationFrame(g)})})}).observe(document.querySelector('.stats'));
+
+const film=$('film'),fx=film.getContext('2d'),NF=120,ov=[...document.querySelectorAll('.ov')];
+const fr=Array.from({length:NF},(_,i)=>{const m=new Image();m.onload=()=>{last=-1};m.src='frames/f'+String(i+1).padStart(3,'0')+'.jpg';return m});
+let cur=0,last=-1;
+addEventListener('resize',()=>{last=-1});
+(function play(){const h=$('healing'),r=h.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-film.clientHeight)));
+cur+=(p*(NF-1)-cur)*.18;let i=Math.round(cur);while(i>0&&!(fr[i].complete&&fr[i].naturalWidth))i--;
+if(i!==last&&fr[i].naturalWidth){last=i;const w=film.clientWidth,h2=film.clientHeight,d=Math.min(devicePixelRatio,2);film.width=w*d;film.height=h2*d;fx.setTransform(d,0,0,d,0,0);
+const m=fr[i],put=k=>fx.drawImage(m,(w-m.width*k)/2,(h2-m.height*k)/2,m.width*k,m.height*k),cover=Math.max(w/m.width,h2/m.height);
+if(w<h2){fx.filter='blur(18px) brightness(.45)';put(cover);fx.filter='none';put(w/m.width*1.15)}else put(cover)}
+const k=p<.12?0:p<.45?1:p<.75?2:3;ov.forEach((o,j)=>o.classList.toggle('on',j===k));requestAnimationFrame(play)})();
+
+const bk=$('book'),bx=bk.getContext('2d');
+const SK=[[0,'6. Sixth layer','Charaka gives it no name here. Injury is linked with fainting, and hard-to-treat boils arise at the joints.'],
+[20,'5. Fifth layer','Seat of Alaji and Vidradhi (abscess).'],
+[35,'4. Fourth layer','Seat of Dadru and Kushtha. Alaji does not belong here.'],
+[50,'3. Third layer','Seat of Sidhma and Kilasa.'],
+[65,'2. Asrigdhara','Holds blood. Charaka names no disease here, so Sidhma does not belong.'],
+[80,'1. Udakadhara','The outermost layer, which holds water. Charaka names no disease here, so Alaji does not belong.']];
+let bf=null,bc=0,bl='';
+function load(){bf=Array.from({length:120},(_,i)=>{const m=new Image();m.onload=()=>{bl=''};m.src='skin/f'+String(i+1).padStart(3,'0')+'.jpg';return m})}
+(function turn(){const r=$('skin').getBoundingClientRect();if(!bf&&r.top<innerHeight*3)load();
+if(bf){const p=Math.min(1,Math.max(0,(46-r.top)/(r.height-bk.parentNode.offsetHeight)));bc+=(p*119-bc)*.18;let i=Math.round(bc);const t=SK.filter(a=>a[0]<=i).pop();
+if($('skt').textContent!==t[1]){$('skt').textContent=t[1];$('skd').textContent=t[2]}
+while(i>0&&!(bf[i].complete&&bf[i].naturalWidth))i--;const w=bk.clientWidth,h=bk.clientHeight,key=i+'|'+w+'|'+h,m=bf[i];
+if(key!==bl&&m.naturalWidth){bl=key;const d=Math.min(devicePixelRatio,2);bk.width=w*d;bk.height=h*d;bx.setTransform(d,0,0,d,0,0);const fit=Math.min(w/m.width,h/m.height),cover=Math.max(w/m.width,h/m.height),put=z=>bx.drawImage(m,(w-m.width*z)/2,(h-m.height*z)/2,m.width*z,m.height*z);bx.filter='blur(20px) brightness(.6)';put(cover*1.1);bx.filter='none';put(w<h?fit*1.05:Math.min(cover,fit*1.15))}}
+requestAnimationFrame(turn)})();
+</script>
+<!--bot-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
+<style>
+#fab{position:fixed;z-index:20;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:66px;height:66px;border-radius:50%;padding:0;border:2px solid #fff3c4;background:radial-gradient(circle at 35% 30%,#ffd774,#d08a16);display:grid;place-items:center;animation:bob 3s ease-in-out infinite}
+#fab::before,#fab::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #f2b63d;animation:ring 2.4s ease-out infinite}
+#fab::after{animation-delay:1.2s}
+@keyframes ring{to{transform:scale(1.65);opacity:0}}@keyframes bob{50%{transform:translateY(-7px)}}
+#veil{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#000a;perspective:1800px;transition:opacity .45s}
+#veil.shut{opacity:0}#fab[hidden],#veil[hidden]{display:none}
+#tome{position:relative;width:min(865px,94vw);height:min(540px,90vh);height:min(540px,90svh);display:grid;grid-template-columns:1fr 1fr;padding:10px;border-radius:14px;background:linear-gradient(135deg,#6b3517,#3a1a0a);box-shadow:0 30px 80px #000c,0 0 60px #f2b63d44;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.9,.25,1.15)}
+.shut #tome{transform:translate(30vw,35vh) scale(.08) rotate(14deg)}
+.pg{min-width:0;min-height:0;display:flex;flex-direction:column;padding:18px 20px;color:#3b230f;background:#f3e3bd radial-gradient(circle,#fbf0d4,#e8d09f);font-family:'Kalam',cursive}
+.pg.l{border-radius:8px 0 0 8px;box-shadow:inset -24px 0 28px -18px #5a360f99;text-align:center;justify-content:center;gap:10px}
+.pg.r{border-radius:0 8px 8px 0;box-shadow:inset 24px 0 28px -18px #5a360f99}
+.pg h4{margin:0;font:400 1.9rem var(--d);color:#7a3d10}
+.pg p{margin:0;max-width:none}
+.ask{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.ask button{font:400 .95rem 'Kalam',cursive;color:#5b2f0c;border-color:#8a5a2a;padding:3px 12px;transition:.2s}
+.ask button:hover{background:#7a3d10;color:#fbf0d4;transform:translateY(-3px) rotate(-2deg)}
+#log{flex:1;min-height:0;overflow-y:auto;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,#8a5a2a40 29px 30px);background-attachment:local;overflow-wrap:anywhere}
+.msg{position:relative;margin-bottom:30px;white-space:pre-wrap}.msg.me{color:#14398a}.msg.bot{color:#3b230f}
+.new{animation:ink .35s ease-out}
+@keyframes ink{from{color:transparent;text-shadow:0 0 6px #14398a}}
+.nib{position:relative;display:inline-block;width:0;height:1em;vertical-align:baseline}
+.nib svg{position:absolute;left:-1px;bottom:-2px;width:46px;height:46px;pointer-events:none;transform-origin:2px 44px;filter:drop-shadow(5px 5px 3px #0005)}
+.scrib svg{animation:scrib .16s linear 2}
+.writing svg{animation:scrib .16s linear infinite}
+@keyframes scrib{25%{transform:translate(2px,-3px) rotate(-9deg)}75%{transform:translate(1px,2px) rotate(7deg)}}
+#desk{display:flex;gap:8px;align-items:flex-end;border-top:2px solid #8a5a2a;padding-top:6px}
+#line{position:relative;flex:1;min-width:0;max-height:92px;overflow-y:auto;min-height:62px;padding:28px 44px 2px 2px;line-height:30px;color:#14398a;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;border-bottom:1px dashed #8a5a2a}
+#line:focus-within{border-bottom:2px solid #14398a}
+#q{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+#line .hint{color:#8a6a48}
+#desk button,#x{font:700 1rem 'Kalam',cursive;background:#7a3d10;color:#fbf0d4;border:0}
+#x{position:absolute;z-index:5;right:-4px;top:-8px;width:38px;height:38px;padding:0;border-radius:50%;border:2px solid #f2b63d}
+.leaf3d{position:absolute;top:10px;bottom:10px;left:50%;width:calc(50% - 10px);transform-origin:left center;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#c9a86c,#f6e8c6 18%,#ead4a5);pointer-events:none;backface-visibility:visible;z-index:3}
+.leaf3d.cover{background:linear-gradient(135deg,#8a461d,#431e0b);border:3px double #f2b63d;display:grid;place-content:center;text-align:center;color:#f2b63d;font:400 2.2rem/1.5 var(--d)}
+.chips2{display:none}
+@media(max-width:640px){#tome{grid-template-columns:1fr}.pg.l{display:none}.pg.r{border-radius:8px;padding:14px}.leaf3d{left:10px;width:calc(100% - 20px)}.chips2{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:6px;flex:none}.chips2 button{flex:none}}
+/* page-wide motion */
+.w img{transition:transform .6s}
+h2{background-image:linear-gradient(100deg,#f2b63d 40%,#fff8d8 50%,#f2b63d 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gleam 5s linear infinite;padding-block:.08em}
+@keyframes gleam{from{background-position:150% 0}to{background-position:-100% 0}}
+.medal{animation:bob 5s ease-in-out infinite}
+nav a{position:relative;transition:color .25s}nav a:hover{transform:translateY(-2px)}
+.note{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 34px #f2b63d55}}
+@media(prefers-reduced-motion:reduce){#veil,#tome{transition:none!important}}
+</style>
+<button id="fab" aria-label="Open the Charak book chatbot" aria-haspopup="dialog"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 9Q12 5 20 11Q28 5 37 9V32Q28 28 20 34Q12 28 3 32Z" fill="#fbf0d4" stroke="#4a2208" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 11V34M8 15q4-1 8 1M8 21q4-1 8 1M24 16q4-2 8-1M24 22q4-2 8-1" stroke="#4a2208" stroke-width="1.6" fill="none"/></svg></button>
+<div id="veil" class="shut" role="dialog" aria-modal="true" aria-label="Charak book chatbot" hidden>
+<div id="tome"><button id="x" aria-label="Close the book">✕</button>
+<div class="pg l"><h4>चरक ग्रंथ</h4><p><b>Charak Book Guide</b></p><p>Ask about the topics on this website. Choose a question or write your own.</p><div class="ask"></div><p style="font-size:.85rem">This guide gives set answers. It is not a doctor, and not the real Charaka.</p></div>
+<div class="pg r"><div class="ask chips2"></div><div id="log" aria-live="polite"></div>
+<form id="desk"><label id="line"><span id="ink"></span><input id="q" autocomplete="off" maxlength="160" aria-label="Write your question"></label><button>Send</button></form></div>
+</div></div>
+<script>
+(()=>{
+const E=i=>document.getElementById(i),veil=E('veil'),tome=E('tome'),log=E('log'),q=E('q'),ink=E('ink'),line=E('line'),fab=E('fab');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pen=()=>{const n=document.createElement('span');n.className='nib';n.setAttribute('aria-hidden','true');n.innerHTML='<svg viewBox="0 0 46 46"><path d="M1 45L7 31L15 39Z" fill="#d9b25a" stroke="#4a2c08"/><path d="M1 45L9 37" stroke="#4a2c08"/><path d="M7 31L34 4Q39 0 43 4Q47 8 42 12L15 39Z" fill="#241008"/><path d="M11 27l8 8M32 6l8 8" stroke="#f2b63d" stroke-width="3"/></svg>';return n};
+const seg=s=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[...s];
+/* typing: settled text stays in one node, newest letter fades in like wet ink, pen follows */
+const mine=pen();let before='';
+function paint(){const v=q.value,g=seg(v),grew=v.length>before.length;before=v;ink.textContent='';
+if(!v){ink.append(mine);const h=document.createElement('span');h.className='hint';h.textContent='      Write here…';ink.append(h)}
+else{const last=grew?g.pop():'';ink.append(g.join(''));if(last){const s=document.createElement('span');s.className='new';s.textContent=last;ink.append(s)}ink.append(mine)}
+mine.classList.remove('scrib');void mine.offsetWidth;mine.classList.add('scrib');line.scrollTop=line.scrollHeight}
+q.addEventListener('input',paint);paint();
+const A=[
+[/numb|leprosy|कोढ़|कुष्ठ रोग/i,'A patch with no feeling needs a doctor soon. It can be a sign of leprosy, which is curable with modern medicine. Kushtha in Ayurveda does not mean only leprosy.'],
+[/(i have|my |child|baby|itch|rash|pain|pus|fever|खुजली|दाने)/i,'I cannot diagnose or suggest medicine. Please see a skin doctor. Go soon if a rash spreads, lasts over two weeks, or has pus or fever. Do not put unknown leaf paste on skin.'],
+[/dose|dosage|medicine|cure|remedy|दवा|इलाज/i,'I do not give doses or home remedies. A qualified doctor should decide your treatment. The Treatment section explains what the text says.'],
+[/layer|tvacha|twacha|त्वचा|परत/i,'Six layers, outer to inner:\n1. Udakadhara (water)\n2. Asrigdhara (blood)\n3. Sidhma and Kilasa\n4. Dadru and Kushtha\n5. Alaji and Vidradhi\n6. The deepest layer, not named here'],
+[/maha|major|महा/i,'7 Maha Kushtha: Kapala, Audumbara, Mandala, Rishyajihva, Pundarika, Sidhma and Kakanaka.'],
+[/kshudra|minor|क्षुद्र/i,'11 Kshudra Kushtha: Ekakushtha, Charmakhya, Kitibha, Vipadika, Alasaka, Dadru, Charmadala, Pama, Visphota, Shataru and Vicharchika.'],
+[/cause|nidan|why|कारण|निदान/i,'Causes named include incompatible foods, too much curd, fish, salt and sour food, day sleep, holding back urges such as vomiting, and wrongly done Panchakarma.'],
+[/herb|khadira|neem|nimba|turmeric|haridra|औषधि|नीम|हल्दी/i,'Charaka names Khadira as foremost against Kushtha. Haridra, Amalaki and Aragvadha are in the same group. This is traditional use, not proof of cure.'],
+[/treat|chikitsa|panchakarma|चिकित्सा/i,'The text advises first: ghee when Vata is dominant, Vamana for Kapha, and Virechana and bloodletting for Pitta. These are clinical procedures. Never try them at home.'],
+[/kushth|type|कुष्ठ/i,'Kushtha is a wide group of skin disorders. There are 18 types: 7 Maha and 11 Kshudra.'],
+[/who|charak|samhita|चरक/i,'Charaka revised the teaching known as the Charaka Samhita. Atreya taught it, Agnivesha wrote it down, and Dridhabala restored missing parts. It has 8 sections and 120 chapters.'],
+[/^\s*(hi|hello|hey|namaste|नमस्ते|प्रणाम)/i,'Namaste! Ask me about Charak Muni, skin layers, Kushtha types, causes, treatment or herbs.']];
+const reply=t=>(A.find(a=>a[0].test(t))||[0,'I do not have an answer for that. Try: Charak Muni, skin layers, Maha Kushtha, causes, treatment or herbs.'])[1];
+let busy=false,job=0;
+function bubble(c,t){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight;return d}
+function write(text,done){const id=++job,d=bubble('bot',''),n=pen(),node=document.createTextNode(''),g=seg(text);d.append(node,n);n.classList.add('writing');let i=0;
+if(calm){node.data=text;n.remove();done&&done();return}
+(function step(){if(id!==job)return;node.data+=g[i++];log.scrollTop=log.scrollHeight;if(i<g.length)setTimeout(step,/[.\n]/.test(g[i-1])?140:24);else{n.remove();done&&done()}})()}
+function send(t){t=t.trim();if(!t||busy)return;busy=true;bubble('me','✎ '+t);q.value='';paint();setTimeout(()=>write(reply(t),()=>busy=false),350)}
+E('desk').onsubmit=e=>{e.preventDefault();send(q.value)};
+document.querySelectorAll('.ask').forEach(box=>['Who is Charak Muni?','Skin layers','Maha Kushtha','Causes','Herbs'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);box.append(b)}));
+function flip(cls,delay,from,to,html){const p=document.createElement('div');p.className='leaf3d '+cls;p.innerHTML=html||'';p.style.zIndex=cls?4:3;tome.append(p);
+const a=p.animate([{transform:`translateZ(2px) rotateY(${from}deg)`,opacity:1},{opacity:1,offset:.7},{transform:`translateZ(2px) rotateY(${to}deg)`,opacity:0}],{duration:950,delay,easing:'cubic-bezier(.5,.05,.3,1)',fill:'both'});a.onfinish=()=>p.remove()}
+let timer,greeted=false;
+function open(){document.documentElement.dataset.book='1';clearTimeout(timer);veil.hidden=false;fab.hidden=true;document.documentElement.style.overflow='hidden';void veil.offsetWidth;veil.classList.remove('shut');q.focus({preventScroll:true});
+if(!calm){flip('cover',500,0,-175,'<div>चरक<br>ग्रंथ</div>');[800,1000,1200].forEach(d=>flip('',d,0,-175))}
+timer=setTimeout(()=>{q.focus({preventScroll:true});if(!greeted){greeted=true;busy=true;write('Namaste! Write your question below, and I will answer on this page.',()=>busy=false)}},calm?0:1900)}
+function close(){delete document.documentElement.dataset.book;clearTimeout(timer);veil.classList.add('shut');document.documentElement.style.overflow='';timer=setTimeout(()=>{veil.hidden=true;fab.hidden=false;fab.focus({preventScroll:true})},calm?0:600)}
+fab.onclick=open;E('x').onclick=close;veil.onclick=e=>{if(e.target===veil)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!veil.hidden)close()});
+/* scroll entrances: content is visible at rest, animation plays as it arrives */
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,i=[...el.parentNode.children].indexOf(el);
+const from=el.matches('h2')?{translate:'-70px 0',filter:'blur(10px)'}:el.matches('.line li')?{translate:'0 60px',scale:'.8'}:el.matches('figure,.medal')?{scale:'.5',rotate:'-20deg'}:{translate:(i%2?'60px':'-60px')+' 40px',scale:'.9'};
+el.animate([{opacity:0,...from},{opacity:1,translate:'0 0',scale:'1',rotate:'0deg',filter:'blur(0)'}],{duration:850,delay:(i%6)*90,easing:'cubic-bezier(.2,.85,.25,1.15)',fill:'backwards'})}),{threshold:.15});
+const watch=()=>document.querySelectorAll('section:not(#skin) h2,section:not(#skin) p,.card,.line li,figure,.stats>div,.note,footer .w').forEach(el=>io.observe(el));watch();
+E('filter').addEventListener('click',()=>setTimeout(watch,0));}
+})();
+</script>
