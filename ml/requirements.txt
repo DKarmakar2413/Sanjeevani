@@ -1,0 +1,16 @@
+# Python 3.11, CUDA GPU with ~8 GB free (Qwen3-8B runs in 4-bit). Versions this was tested with:
+torch==2.5.1  # CUDA 12.1 build: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+torchvision==0.20.1
+transformers==4.57.6
+peft==0.21.2
+accelerate==1.15.0
+bitsandbytes==0.50.2
+safetensors==0.8.0
+gradio==5.50.0
+fastapi==0.163.2
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.12.3
+pillow==11.3.0
+pandas==2.3.3
+numpy==2.4.6

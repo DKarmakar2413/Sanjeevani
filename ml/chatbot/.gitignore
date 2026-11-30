@@ -1,0 +1,4 @@
+logs/
+__pycache__/
+.share_auth
+.api_key

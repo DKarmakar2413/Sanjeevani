@@ -1,0 +1,218 @@
+{
+ "data": "WahajRaza/Dermnet (DermNet 23 classes)",
+ "base": "facebook/dinov2-base",
+ "args": {
+  "epochs": 12,
+  "bs": 32,
+  "lr": 3e-05,
+  "size": 224
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 2.6178559800685255,
+   "top1": 0.3960695389266818,
+   "top3": 0.6235827664399093,
+   "macro_f1": 0.31540775908397434
+  },
+  {
+   "epoch": 2,
+   "loss": 2.2089853643407076,
+   "top1": 0.48299319727891155,
+   "top3": 0.7233560090702947,
+   "macro_f1": 0.42692804047508004
+  },
+  {
+   "epoch": 3,
+   "loss": 1.9062465442158785,
+   "top1": 0.5139833711262283,
+   "top3": 0.763416477702192,
+   "macro_f1": 0.44944253927345634
+  },
+  {
+   "epoch": 4,
+   "loss": 1.675948116978545,
+   "top1": 0.582010582010582,
+   "top3": 0.7838246409674982,
+   "macro_f1": 0.5251891107406433
+  },
+  {
+   "epoch": 5,
+   "loss": 1.4529393972412274,
+   "top1": 0.6281179138321995,
+   "top3": 0.8352229780801209,
+   "macro_f1": 0.5714204389667359
+  },
+  {
+   "epoch": 6,
+   "loss": 1.2413678863299182,
+   "top1": 0.6530612244897959,
+   "top3": 0.8601662887377173,
+   "macro_f1": 0.6122717026798945
+  },
+  {
+   "epoch": 7,
+   "loss": 1.0663513928410822,
+   "top1": 0.6795162509448224,
+   "top3": 0.8624338624338624,
+   "macro_f1": 0.6378052672777708
+  },
+  {
+   "epoch": 8,
+   "loss": 0.9339234072243107,
+   "top1": 0.7074829931972789,
+   "top3": 0.872260015117158,
+   "macro_f1": 0.6705599713990205
+  },
+  {
+   "epoch": 9,
+   "loss": 0.8390256372102187,
+   "top1": 0.7188208616780045,
+   "top3": 0.8813303099017384,
+   "macro_f1": 0.678846057984538
+  },
+  {
+   "epoch": 10,
+   "loss": 0.7800340461281111,
+   "top1": 0.7286470143613001,
+   "top3": 0.8858654572940288,
+   "macro_f1": 0.6977295740946157
+  },
+  {
+   "epoch": 11,
+   "loss": 0.7446138376816906,
+   "top1": 0.7226001511715797,
+   "top3": 0.891156462585034,
+   "macro_f1": 0.6887544746210559
+  },
+  {
+   "epoch": 12,
+   "loss": 0.7274619988354069,
+   "top1": 0.72713529856387,
+   "top3": 0.8888888888888888,
+   "macro_f1": 0.6952833043889951
+  }
+ ],
+ "test": {
+  "top1": 0.721936589545844,
+  "top3": 0.8813196229648672,
+  "macro_f1": 0.6910765150726175
+ },
+ "test_per_class": {
+  "Acne and Rosacea Photos": {
+   "recall": 0.8636363636363636,
+   "precision": 0.8260869565217391,
+   "n": 110.0
+  },
+  "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions": {
+   "recall": 0.7901234567901234,
+   "precision": 0.7901234567901234,
+   "n": 162.0
+  },
+  "Atopic Dermatitis Photos": {
+   "recall": 0.6623376623376623,
+   "precision": 0.75,
+   "n": 77.0
+  },
+  "Bullous Disease Photos": {
+   "recall": 0.6417910447761194,
+   "precision": 0.7166666666666667,
+   "n": 67.0
+  },
+  "Cellulitis Impetigo and other Bacterial Infections": {
+   "recall": 0.45454545454545453,
+   "precision": 0.5952380952380952,
+   "n": 55.0
+  },
+  "Eczema Photos": {
+   "recall": 0.8,
+   "precision": 0.7037037037037037,
+   "n": 190.0
+  },
+  "Exanthems and Drug Eruptions": {
+   "recall": 0.54,
+   "precision": 0.5869565217391305,
+   "n": 50.0
+  },
+  "Hair Loss Photos Alopecia and other Hair Diseases": {
+   "recall": 0.6333333333333333,
+   "precision": 0.59375,
+   "n": 30.0
+  },
+  "Herpes HPV and other STDs Photos": {
+   "recall": 0.576271186440678,
+   "precision": 0.6181818181818182,
+   "n": 59.0
+  },
+  "Light Diseases and Disorders of Pigmentation": {
+   "recall": 0.6818181818181818,
+   "precision": 0.6185567010309279,
+   "n": 88.0
+  },
+  "Lupus and other Connective Tissue diseases": {
+   "recall": 0.5416666666666666,
+   "precision": 0.75,
+   "n": 72.0
+  },
+  "Melanoma Skin Cancer Nevi and Moles": {
+   "recall": 0.6904761904761905,
+   "precision": 0.8529411764705882,
+   "n": 84.0
+  },
+  "Nail Fungus and other Nail Disease": {
+   "recall": 0.8176100628930818,
+   "precision": 0.8074534161490683,
+   "n": 159.0
+  },
+  "Poison Ivy Photos and other Contact Dermatitis": {
+   "recall": 0.6666666666666666,
+   "precision": 0.5945945945945946,
+   "n": 33.0
+  },
+  "Psoriasis pictures Lichen Planus and related diseases": {
+   "recall": 0.6746411483253588,
+   "precision": 0.6945812807881774,
+   "n": 209.0
+  },
+  "Scabies Lyme Disease and other Infestations and Bites": {
+   "recall": 0.5645161290322581,
+   "precision": 0.660377358490566,
+   "n": 62.0
+  },
+  "Seborrheic Keratoses and other Benign Tumors": {
+   "recall": 0.8009259259259259,
+   "precision": 0.7393162393162394,
+   "n": 216.0
+  },
+  "Systemic Disease": {
+   "recall": 0.59375,
+   "precision": 0.6195652173913043,
+   "n": 96.0
+  },
+  "Tinea Ringworm Candidiasis and other Fungal Infections": {
+   "recall": 0.7881773399014779,
+   "precision": 0.8333333333333334,
+   "n": 203.0
+  },
+  "Urticaria Hives": {
+   "recall": 0.7407407407407407,
+   "precision": 0.6666666666666666,
+   "n": 27.0
+  },
+  "Vascular Tumors": {
+   "recall": 0.7205882352941176,
+   "precision": 0.7424242424242424,
+   "n": 68.0
+  },
+  "Vasculitis Photos": {
+   "recall": 0.7936507936507936,
+   "precision": 0.7246376811594203,
+   "n": 63.0
+  },
+  "Warts Molluscum and other Viral Infections": {
+   "recall": 0.7597402597402597,
+   "precision": 0.6358695652173914,
+   "n": 154.0
+  }
+ }
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+logs/
+.gradio/
+# secrets
+chatbot/.api_key
+chatbot/.share_auth
+# built by scripts/assemble_weights.sh from weights/
+evaluation/robustness_task/step3/models/
+chatbot/vision/models/

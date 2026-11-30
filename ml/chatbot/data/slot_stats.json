@@ -1,0 +1,352 @@
+{
+ "source": "Ayurtech_1100 (Vadu), training split n=770, doctor's code",
+ "sign_count_exact_train": 0.565,
+ "fields": {
+  "frame": {
+   "mi": 0.1199,
+   "prior": {
+    "medium": 0.547,
+    "broad": 0.248,
+    "narrow": 0.205
+   }
+  },
+  "bulk": {
+   "mi": 0.1343,
+   "prior": {
+    "well developed": 0.512,
+    "moderately developed": 0.323,
+    "weakly developed": 0.165
+   }
+  },
+  "muscle": {
+   "mi": 0.0837,
+   "prior": {
+    "smooth and firm": 0.47,
+    "soft and loose": 0.322,
+    "thin": 0.208
+   }
+  },
+  "weight": {
+   "mi": 0.0872,
+   "prior": {
+    "my weight stays stable": 0.416,
+    "I gain weight easily but lose it with difficulty": 0.314,
+    "I find it hard to gain weight": 0.27
+   }
+  },
+  "skin_colour": {
+   "mi": 0.0341,
+   "prior": {
+    "fair with a reddish, yellowish or wheatish tinge": 0.595,
+    "dark": 0.278,
+    "fair": 0.127
+   }
+  },
+  "skin_nature": {
+   "mi": 0.041,
+   "prior": {
+    "oily with pimples in some seasons": 0.351,
+    "dry": 0.344,
+    "oily and clear": 0.305
+   }
+  },
+  "skin_texture": {
+   "mi": 0.0613,
+   "prior": {
+    "thin": 0.461,
+    "thick": 0.364,
+    "delicate": 0.175
+   }
+  },
+  "skin_look": {
+   "mi": 0.0404,
+   "prior": {
+    "I have some moles, marks, pimples or freckles": 0.577,
+    "my skin has a natural glow": 0.392,
+    "my skin gets cracked, rough or wrinkled": 0.318
+   }
+  },
+  "hair_nature": {
+   "mi": 0.0253,
+   "prior": {
+    "dry": 0.539,
+    "normal": 0.234,
+    "oily": 0.227
+   }
+  },
+  "hair_texture": {
+   "mi": 0.0571,
+   "prior": {
+    "thin, sparse and prone to breaking": 0.547,
+    "medium in thickness, with early hair fall or greying": 0.427,
+    "thick, curly and dense": 0.352
+   }
+  },
+  "nail_size": {
+   "mi": 0.0246,
+   "prior": {
+    "medium": 0.557,
+    "large": 0.279,
+    "small": 0.164
+   }
+  },
+  "nail_texture": {
+   "mi": 0.0083,
+   "prior": {
+    "smooth": 0.603,
+    "rough": 0.221,
+    "soft": 0.177
+   }
+  },
+  "nail_colour": {
+   "mi": 0.0196,
+   "prior": {
+    "pinkish white": 0.587,
+    "dusty white": 0.164,
+    "reddish": 0.123,
+    "pink": 0.086,
+    "pale": 0.04
+   }
+  },
+  "brittle": {
+   "mi": 0.0156,
+   "prior": {
+    "my nails are not brittle and my palms, soles and lips do not crack": 0.647,
+    "my nails are brittle and my palms, soles and lips crack": 0.353
+   }
+  },
+  "forehead": {
+   "mi": 0.0226,
+   "prior": {
+    "medium": 0.523,
+    "small": 0.392,
+    "large": 0.084
+   }
+  },
+  "appetite": {
+   "mi": 0.0258,
+   "prior": {
+    "my appetite is regular and strong": 0.482,
+    "my appetite is regular but small": 0.331,
+    "my appetite is irregular and variable": 0.187
+   }
+  },
+  "digest": {
+   "mi": 0.0249,
+   "prior": {
+    "I always digest my food well": 0.581,
+    "I digest normal meals well but get indigestion if I eat too much": 0.305,
+    "I always digest my food with difficulty": 0.114
+   }
+  },
+  "taste": {
+   "mi": 0.0214,
+   "prior": {
+    "spicy and astringent": 0.426,
+    "sweet and bitter": 0.425,
+    "sour and salty": 0.425
+   }
+  },
+  "fats": {
+   "mi": 0.0236,
+   "prior": {
+    "butter and ghee": 0.634,
+    "oily food": 0.286,
+    "none of these": 0.175
+   }
+  },
+  "temp": {
+   "mi": 0.0499,
+   "prior": {
+    "lower than other people's": 0.536,
+    "higher than other people's": 0.335,
+    "variable": 0.129
+   }
+  },
+  "sweat": {
+   "mi": 0.0162,
+   "prior": {
+    "I sweat moderately": 0.587,
+    "I sweat a lot": 0.331,
+    "my sweating varies": 0.082
+   }
+  },
+  "odour": {
+   "mi": 0.0203,
+   "prior": {
+    "mild": 0.457,
+    "very mild": 0.413,
+    "strong": 0.13
+   }
+  },
+  "weather_like": {
+   "mi": 0.0135,
+   "prior": {
+    "cold weather": 0.551,
+    "the time when seasons change": 0.314,
+    "warm weather": 0.135
+   }
+  },
+  "weather_ill": {
+   "mi": 0.0301,
+   "prior": {
+    "I get chest and breathing problems in cold weather": 0.419,
+    "I get health problems in warm weather": 0.41,
+    "I get body pains in cold weather": 0.17
+   }
+  },
+  "sleep_amount": {
+   "mi": 0.0351,
+   "prior": {
+    "six to eight hours": 0.635,
+    "more than eight hours": 0.242,
+    "less than six hours": 0.123
+   }
+  },
+  "sleep_quality": {
+   "mi": 0.0225,
+   "prior": {
+    "deep": 0.405,
+    "light": 0.312,
+    "sound": 0.283
+   }
+  },
+  "sleep_onset": {
+   "mi": 0.0256,
+   "prior": {
+    "I fall asleep after a few minutes or after reading": 0.517,
+    "it takes me a long time to fall asleep": 0.296,
+    "I fall asleep as soon as I go to bed": 0.187
+   }
+  },
+  "bowel": {
+   "mi": 0.0357,
+   "prior": {
+    "my bowel habits are regular": 0.697,
+    "my bowel habits are irregular": 0.157,
+    "my bowel habits are occasionally irregular": 0.145
+   }
+  },
+  "bowel_tend": {
+   "mi": 0.0185,
+   "prior": {
+    "I do not get constipation or loose motions": 0.552,
+    "I tend to get constipated": 0.335,
+    "I tend to get loose motions": 0.113
+   }
+  },
+  "stool": {
+   "mi": 0.0208,
+   "prior": {
+    "normal": 0.821,
+    "hard": 0.132,
+    "loose": 0.047
+   }
+  },
+  "ill_freq": {
+   "mi": 0.0328,
+   "prior": {
+    "I rarely fall ill": 0.56,
+    "I sometimes fall ill": 0.286,
+    "I fall ill often": 0.155
+   }
+  },
+  "ill_cure": {
+   "mi": 0.0317,
+   "prior": {
+    "I need diet, rest and medicine to get better": 0.599,
+    "I usually get better on my own": 0.229,
+    "it takes me a long time and effort to get better": 0.173
+   }
+  },
+  "tired": {
+   "mi": 0.0178,
+   "prior": {
+    "I feel tired only after extra or heavy work": 0.525,
+    "I feel tired even during routine work": 0.336,
+    "I do not feel tired even after heavy work": 0.139
+   }
+  },
+  "movement": {
+   "mi": 0.0717,
+   "prior": {
+    "my body movements are moderate": 0.478,
+    "I make few body movements": 0.304,
+    "I move my hands, legs and eyebrows a lot": 0.218
+   }
+  },
+  "talk": {
+   "mi": 0.0868,
+   "prior": {
+    "I talk a moderate amount": 0.483,
+    "I talk a lot": 0.279,
+    "I talk little": 0.238
+   }
+  },
+  "voice": {
+   "mi": 0.0824,
+   "prior": {
+    "low and soft": 0.373,
+    "clear and sharp": 0.371,
+    "broken or rough": 0.256
+   }
+  },
+  "speech_speed": {
+   "mi": 0.0915,
+   "prior": {
+    "at a medium pace": 0.564,
+    "fast": 0.268,
+    "slowly": 0.169
+   }
+  },
+  "stress": {
+   "mi": 0.0458,
+   "prior": {
+    "I get stressed often, but others can calm me down": 0.423,
+    "I do not get stressed easily, but once upset I am hard to console": 0.414,
+    "I get stressed easily and others cannot calm me down easily": 0.162
+   }
+  },
+  "learn": {
+   "mi": 0.0213,
+   "prior": {
+    "at a moderate pace": 0.512,
+    "quickly": 0.258,
+    "slowly": 0.23
+   }
+  },
+  "forget": {
+   "mi": 0.0461,
+   "prior": {
+    "moderately fast": 0.413,
+    "slowly": 0.36,
+    "quickly": 0.227
+   }
+  },
+  "retain": {
+   "mi": 0.0554,
+   "prior": {
+    "average": 0.468,
+    "good": 0.374,
+    "poor": 0.158
+   }
+  },
+  "routine": {
+   "mi": 0.0295,
+   "prior": {
+    "I love to change my routines": 0.394,
+    "I keep a moderate routine": 0.282,
+    "I follow a regular routine": 0.269,
+    "I am spontaneous but keep a moderate routine": 0.056
+   }
+  },
+  "likes": {
+   "mi": 0.0227,
+   "prior": {
+    "I like to move around, meet people and explore": 0.495,
+    "I like to move around moderately and not sit for long": 0.281,
+    "I like to sit and focus on my own work": 0.225
+   }
+  }
+ }
+}
